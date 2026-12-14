@@ -1,0 +1,58 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-meduser}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-medpass}
+      POSTGRES_DB: ${POSTGRES_DB:-meddb}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-meduser} -d ${POSTGRES_DB:-meddb}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-meduser}:${POSTGRES_PASSWORD:-medpass}@db:5432/${POSTGRES_DB:-meddb}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: /api
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+    profiles: ["prod"]        # поднимается только с --profile prod
+
+  frontend-dev:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    ports:
+      - "5173:5173"
+    volumes:
+      # Монтируем исходники — изменения на хосте сразу видны в контейнере
+      - ./frontend:/app
+      # Анонимный том «закрывает» node_modules контейнера,
+      # чтобы хост-папка node_modules его не перезаписала
+      - /app/node_modules
+    environment:
+      # В dev-режиме фронтенд зовёт API через Vite-proxy (имя сервиса в Docker-сети)
+      - VITE_API_URL=/api
+      - VITE_PROXY_TARGET=http://api:8000
+    depends_on:
+      - api
+    profiles: ["dev"]
+
+volumes:
+  postgres_data:

@@ -1,0 +1,110 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.card:hover {
+  border-color: #3a4a61;
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-right: 78px;
+}
+
+.kind {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.doctor { background: rgba(79, 156, 249, 0.15); color: #93c5fd; border: 1px solid rgba(79, 156, 249, 0.4); }
+.pharmacy { background: rgba(52, 211, 153, 0.12); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.4); }
+
+.name {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.specialty {
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.row dt { flex-shrink: 0; width: 20px; text-align: center; }
+.row dd { margin: 0; color: var(--text); }
+
+.phone {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--border);
+}
+
+.phone:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.notes {
+  font-size: 13px;
+  color: var(--text-muted);
+  background: rgba(139, 152, 171, 0.08);
+  border-left: 3px solid var(--border);
+  border-radius: 0 8px 8px 0;
+  padding: 8px 12px;
+  white-space: pre-wrap;
+}
+
+.actions {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  gap: 4px;
+}
+
+.actionButton {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+  padding: 0;
+}
+
+.actionButton:hover { background: var(--surface-hover); color: var(--text); }
+.actionButton.danger:hover { background: rgba(248, 113, 113, 0.12); color: var(--red); }
+.actionButton svg { width: 16px; height: 16px; }
